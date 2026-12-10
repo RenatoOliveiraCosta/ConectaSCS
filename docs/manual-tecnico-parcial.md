@@ -23,14 +23,13 @@ O servidor disponibiliza a rota `GET /api/saude` na porta `3003`. Nesta versão,
 
 ### Componentes e responsabilidades
 
-| **Componente** | **Responsabilidade** | **Tecnologia e versão identificada** | **Pasta no repositório** |
-| :--- | :--- | :--- | :--- |
-| Interface principal | Exibir as seções de notícias, consultas, horários, Meu SUS e TFD. | HTML5, CSS3 e JavaScript | `frontend/` |
-| Tela de cadastro | Exibir formulário e aplicar máscaras/campo internacional de telefone. | HTML5, CSS3, JavaScript e intl-tel-input 25.3.0 | `frontend/cadastro.html`, `frontend/scripts/` |
-| Scripts da interface | Controlar navegação, formulários e geração de comprovante demonstrativo. | JavaScript do navegador | `frontend/scripts/login.js`, `frontend/scripts/service worker.js` |
-| API HTTP | Disponibilizar endpoint de status do servidor. | Node.js (versão não fixada), Express 5.2.1 | `backend/server.js` |
-| Recursos visuais | Fornecer imagens, logotipo e materiais visuais. | PNG, JPG e WebP | `img/` |
-| Bibliotecas externas | Calendário, geração de PDF e telefone internacional. | FullCalendar 6.1.15, html2pdf.js 0.10.3 e intl-tel-input 25.3.0 | Carregadas por CDN no HTML |
+Componente	Responsabilidade	Tecnologia e versão identificada	Pasta no repositório
+Interface principal	Exibir as seções de notícias, consultas, horários, Meu SUS e TFD.	HTML5, CSS3 e JavaScript	frontend/
+Tela de cadastro	Exibir formulário e aplicar máscaras/campo internacional de telefone.	HTML5, CSS3, JavaScript e intl-tel-input 25.3.0	frontend/cadastro.html, frontend/scripts/cadastro.js
+Scripts da interface	Controlar navegação, formulários e geração de comprovante demonstrativo.	JavaScript do navegador	frontend/scripts/login.js, frontend/scripts/script.js
+API HTTP	Disponibilizar endpoint de status do servidor.	Node.js (versão não fixada), Express 5.2.1	backend/server.js
+Recursos visuais	Fornecer imagens, logotipo e materiais visuais.	PNG, JPG e WebP	img/
+Bibliotecas externas	Calendário, geração de PDF e telefone internacional.	FullCalendar 6.1.15, html2pdf.js 0.10.3 e intl-tel-input 25.3.0	Carregadas por CDN no HTML
 
 Diagrama de componentes
 ```mermaid

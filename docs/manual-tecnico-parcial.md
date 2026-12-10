@@ -4,32 +4,37 @@
 **Data:** 10/12/2026  
 **Repositório:** [Conecta SCS — GitHub](https://github.com/RenatoOliveiraCosta/ConectaSCS)
 
+---
+
 ## 1. Público-alvo e tarefas
 
 Este manual se destina a uma pessoa desenvolvedora que assumirá a manutenção do Conecta SCS ou dará continuidade ao projeto em uma próxima etapa acadêmica.
 
-Ao final da leitura, essa pessoa deve conseguir:
+Ao final da leitura, essa pessoa deverá conseguir:
 
 - Identificar os componentes da interface, da API e os limites de integração existentes (resolvido na seção 2).
 - Localizar e compreender a rota HTTP implementada no back-end, incluindo sua resposta atual (resolvido na seção 3).
 
 ## 2. Arquitetura básica
 
-### Visão geral
+###  Visão geral
 
-O Conecta SCS possui uma interface web construída com HTML, CSS e JavaScript, localizada em `frontend/`, e um servidor HTTP independente em Node.js com Express, localizado em `backend/`.
+O Conecta SCS possui uma interface web construída com HTML, CSS e JavaScript, localizada na pasta `frontend/`, e um servidor HTTP independente desenvolvido em Node.js com Express, localizado na pasta `backend/`.
 
-O servidor disponibiliza a rota `GET /api/saude` na porta `3003`. Nesta versão, o front-end não realiza chamadas à API e o back-end não possui integração funcional com banco de dados. A interface contém funcionalidades demonstrativas executadas no navegador.
+O servidor disponibiliza a rota `GET /api/saude` na porta `3003`.
+
+Nesta versão, o front-end não realiza chamadas à API e o back-end não possui integração funcional com banco de dados. A interface contém funcionalidades demonstrativas executadas diretamente no navegador.
 
 ### Componentes e responsabilidades
 
-Componente	Responsabilidade	Tecnologia e versão identificada	Pasta no repositório
-Interface principal	Exibir as seções de notícias, consultas, horários, Meu SUS e TFD.	HTML5, CSS3 e JavaScript	frontend/
-Tela de cadastro	Exibir formulário e aplicar máscaras/campo internacional de telefone.	HTML5, CSS3, JavaScript e intl-tel-input 25.3.0	frontend/cadastro.html, frontend/scripts/cadastro.js
-Scripts da interface	Controlar navegação, formulários e geração de comprovante demonstrativo.	JavaScript do navegador	frontend/scripts/login.js, frontend/scripts/script.js
-API HTTP	Disponibilizar endpoint de status do servidor.	Node.js (versão não fixada), Express 5.2.1	backend/server.js
-Recursos visuais	Fornecer imagens, logotipo e materiais visuais.	PNG, JPG e WebP	img/
-Bibliotecas externas	Calendário, geração de PDF e telefone internacional.	FullCalendar 6.1.15, html2pdf.js 0.10.3 e intl-tel-input 25.3.0	Carregadas por CDN no HTML
+| Componente | Responsabilidade | Tecnologia e versão identificada | Pasta no repositório |
+|---|---|---|---|
+| Interface principal | Exibir as seções de notícias, consultas, horários, Meu SUS e TFD. | HTML5, CSS3 e JavaScript | `frontend/` |
+| Tela de cadastro | Exibir formulário e aplicar máscaras e campo internacional de telefone. | HTML5, CSS3, JavaScript e intl-tel-input 25.3.0 | `frontend/cadastro.html`, `frontend/scripts/cadastro.js` |
+| Scripts da interface | Controlar navegação, formulários e geração de comprovante demonstrativo. | JavaScript | `frontend/scripts/login.js`, `frontend/scripts/script.js` |
+| API HTTP | Disponibilizar endpoint de status do servidor. | Node.js (versão não fixada) e Express 5.2.1 | `backend/server.js` |
+| Recursos visuais | Fornecer imagens, logotipo e materiais visuais. | PNG, JPG e WebP | `img/` |
+| Bibliotecas externas | Disponibilizar calendário, geração de PDF e telefone internacional. | FullCalendar 6.1.15, html2pdf.js 0.10.3 e intl-tel-input 25.3.0 | Carregadas por CDN no HTML |
 
 Diagrama de componentes
 ```mermaid
@@ -42,31 +47,45 @@ flowchart TB
     API -. sem persistência .-> DB
 ```
 
-### Decisões técnicas
+###  Decisões técnicas
 
-1. **Separação entre interface e servidor:** o front-end e o back-end ficam em pastas próprias, facilitando a manutenção independente de cada parte.
-2. **Express para a API:** o Express foi utilizado para disponibilizar uma rota HTTP simples de verificação do servidor.
-3. **Bibliotecas externas por CDN:** FullCalendar, html2pdf.js e intl-tel-input são carregadas diretamente nos documentos HTML, evitando uma etapa de compilação do front-end. Isso exige conexão com a internet para carregar esses recursos.
+- **Separação entre interface e servidor:** o front-end e o back-end ficam em pastas próprias, facilitando a manutenção independente de cada parte.
+- **Express para a API:** o Express foi utilizado para disponibilizar uma rota HTTP simples de verificação do servidor.
+- **Bibliotecas externas por CDN:** FullCalendar, html2pdf.js e intl-tel-input são carregadas diretamente nos documentos HTML, evitando uma etapa de compilação do front-end. Isso exige conexão com a internet para carregar esses recursos.
 
 ## 3. Referência da API
 
 ### Visão geral
 
-Esta seção documenta a rota implementada em `backend/server.js`.
+Esta seção documenta a rota implementada no arquivo `backend/server.js`.
 
-- **Endereço base local:** `http://localhost:3003`
-- **Autenticação:** não implementada nesta versão.
-- **Formato de resposta:** JSON.
-- **Persistência:** a rota não consulta nem grava dados em banco.
-- **Escopo:** endpoint de status do servidor; não realiza agendamento de consultas.
+| Informação | Descrição |
+|---|---|
+| Endereço base local | `http://localhost:3003` |
+| Autenticação | Não implementada nesta versão |
+| Formato de resposta | JSON |
+| Persistência | A rota não consulta nem grava dados em banco |
+| Escopo | Endpoint de status do servidor; não realiza agendamento de consultas |
 
-### GET `/api/saude`
+**Observação sobre o código-fonte:**
+
+O arquivo `backend/server.js` ainda declara uma lista de `usuarios` que não é utilizada em nenhuma rota.
+
+Além disso, o arquivo `backend/package.json` possui a descrição `"Api de cadastro de usuarios teste"`, que está desatualizada em relação ao escopo atual do servidor, que disponibiliza apenas uma rota de verificação de status.
+
+Recomenda-se remover o código não utilizado e atualizar a descrição do pacote em versões futuras.
+
+###  GET `/api/saude`
 
 Verifica se o servidor Express está ativo e retorna uma mensagem de status.
 
+**Método HTTP:** `GET`
+
+**Endpoint:** `/api/saude`
+
 **Parâmetros:** não há parâmetros de rota, query string ou corpo obrigatórios.
 
-**Exemplo de requisição:**
+#### Exemplo de requisição HTTP
 
 ```http
 GET /api/saude HTTP/1.1
@@ -74,13 +93,17 @@ Host: localhost:3003
 Accept: application/json
 ```
 
-**Ou pelo terminal:**
+#### Exemplo pelo terminal
 
 ```bash
 curl http://localhost:3003/api/saude
 ```
 
-**Resposta de sucesso:** `200 OK`, com o JSON:
+#### Resposta de sucesso
+
+**Código HTTP:** `200 OK`
+
+**Formato:** JSON
 
 ```json
 {
@@ -89,23 +112,36 @@ curl http://localhost:3003/api/saude
 }
 ```
 
-### Erros possíveis
+###  Erros possíveis
 
-| **Código ou mensagem** | **Causa provável** | **Como resolver** |
-| :--- | :--- | :--- |
+| Código ou mensagem | Causa provável | Como resolver |
+|---|---|---|
 | `ECONNREFUSED` | Servidor não iniciado ou porta incorreta. | Entrar em `backend/`, executar `npm start` e conferir a porta 3003. |
 | `Cannot GET /api/saude` | Caminho ou método HTTP incorreto, ou servidor diferente em execução. | Usar `GET /api/saude` e conferir o arquivo `backend/server.js`. |
 | `EADDRINUSE` | Outro processo já está usando a porta 3003. | Encerrar o processo que ocupa a porta ou alterar a porta no servidor e atualizar esta documentação. |
 
 ## 4. Próximas seções previstas
 
-| **Seção prevista** | **Quando será incluída** |
-| :--- | :--- |
+As seguintes seções serão adicionadas conforme o desenvolvimento e a evolução do projeto.
+
+| Seção prevista | Quando será incluída |
+|---|---|
 | Estrutura do banco de dados | Quando o modelo de dados e a integração com o banco forem implementados e validados. |
 | Regras de negócio | Na próxima etapa, após formalização dos requisitos e implementação das validações. |
-| Implantação no servidor | Na etapa de publicação/hospedagem. |
+| Implantação no servidor | Na etapa de publicação e hospedagem. |
 | Solução de problemas e guia de manutenção | Na próxima entrega, após registrar procedimentos reais de manutenção e erros encontrados. |
 
 ---
 
-**Observação de escopo:** este manual descreve somente o código presente nesta versão do repositório. Funcionalidades visuais, telas demonstrativas ou ideias de integração futura não são apresentadas como recursos já implementados.
+## 5. Observação de escopo
+
+Este manual descreve somente o código presente nesta versão do repositório.
+
+Funcionalidades visuais, telas demonstrativas ou ideias de integração futura não são apresentadas como recursos já implementados.
+
+O documento poderá ser atualizado conforme novas funcionalidades, integrações e melhorias forem desenvolvidas no Conecta SCS.
+
+---
+
+**Projeto:** Conecta SCS  
+**Repositório:** [github.com/RenatoOliveiraCosta/ConectaSCS](https://github.com/RenatoOliveiraCosta/ConectaSCS)

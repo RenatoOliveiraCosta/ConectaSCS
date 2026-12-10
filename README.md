@@ -47,7 +47,8 @@ O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bi
 2. Entre na pasta do projeto:
 
    ```bash
-   cd Conecta-SCS-Postinho
+   cd ConectaSCS
+
    ```
 
    Se o nome da pasta criada pelo Git for diferente, entre nela.

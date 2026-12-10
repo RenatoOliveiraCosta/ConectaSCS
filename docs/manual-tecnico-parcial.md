@@ -1,7 +1,7 @@
 # Manual Técnico Parcial — Conecta SCS
 
 **Versão:** 1.0  
-**Data:** 27/11/2026  
+**Data:** 10/12/2026  
 **Repositório:** [Conecta SCS — GitHub](https://github.com/RenatoOliveiraCosta/ConectaSCS)
 
 ## 1. Público-alvo e tarefas

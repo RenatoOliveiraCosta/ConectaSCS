@@ -203,9 +203,9 @@ ConectaSCS/
 
 | Integrante | Papel no projeto | GitHub |
 |---|---|---|
-| Cauã Landim | Desenvolvimento | A preencher |
+| Cauã Landim | Desenvolvimento | CauaLandim |
 | Kauã Duarte | Desenvolvimento | Kaua669 |
-| Matheus Braga | Desenvolvimento | A preencher |
+| Matheus Braga | Desenvolvimento | Mbm180702 |
 | Renato Oliveira | Desenvolvimento | RenatoOliveiraCosta |
 
 **Licença:** MIT (conforme recomendação do template da disciplina). Consulte o arquivo `LICENSE`.

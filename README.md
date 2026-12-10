@@ -8,7 +8,7 @@ O Conecta SCS é um protótipo desenvolvido para facilitar o acesso da populaç�
 
 O sistema está em desenvolvimento e esta versão deve ser tratada como protótipo acadêmico. As funcionalidades visuais não representam, por si só, integração oficial com sistemas do SUS, unidades de saúde ou bases governamentais.
 
-**Parceiro extensionista:** 
+**Parceiro extensionista:**
 UBM - Centro Universitário de Barra Mansa
 
 ## Tecnologias
@@ -20,15 +20,16 @@ UBM - Centro Universitário de Barra Mansa
 | JavaScript | JavaScript do navegador (ES6+) | Interações da interface |
 | Node.js | Versão não fixada no projeto; recomenda-se Node.js 20 LTS ou superior | Execução do servidor |
 | Express | 5.2.1 | API HTTP |
+| Nodemon | 3.1.14 | Dependência disponível no back-end; sem script de desenvolvimento configurado |
 | FullCalendar | 6.1.15 | Calendário carregado por CDN |
-| html2pdf.js | 0.10.3 | Biblioteca incluída por CDN no HTML; não há chamada identificada nos scripts desta versão |
+| html2pdf.js | 0.10.3 | Biblioteca incluída por CDN no HTML |
 | intl-tel-input | 25.3.0 | Campo de telefone internacional na página de cadastro |
 
 O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bibliotecas são carregadas de CDNs; portanto, é necessária conexão com a internet para esses recursos externos.
 
 ## Pré-requisitos
 
-- **Node.js 20 LTS ou superior** — [download oficial](https://nodejs.org/).
+- **Node.js 20 LTS ou superior (recomendado)** — [download oficial](https://nodejs.org/).
   - Conferir a instalação: `node --version`
 - **npm** (instalado junto com Node.js).
   - Conferir a instalação: `npm --version`
@@ -40,13 +41,13 @@ O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bi
 1. Clone o repositório:
 
    ```bash
-   git https://github.com/RenatoOliveiraCosta/ConectaSCS
+   git clone https://github.com/RenatoOliveiraCosta/Conecta-SCS-Postinho.git
    ```
 
 2. Entre na pasta do projeto:
 
    ```bash
-   cd ConectaSCS
+   cd Conecta-SCS-Postinho
    ```
 
    Se o nome da pasta criada pelo Git for diferente, entre nela.
@@ -64,13 +65,13 @@ O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bi
    cd ..
    ```
 
-O front-end não possui dependências npm próprias nem processo de build nesta versão.
+O front-end não possui dependências npm declaradas nem processo de build nesta versão. O arquivo `frontend/package.json` está presente, mas não contém dependências configuradas.
 
 ## Configuração
 
 Esta versão do código não lê variáveis de ambiente e não exige arquivo `.env` para iniciar. O servidor Express utiliza a porta `3003`, definida diretamente em `backend/server.js`.
 
-**Importante:** não adicione ao repositório arquivos com senhas, tokens, strings de conexão ou credenciais. O `.gitignore` já bloqueia arquivos `.env` e arquivos locais de credenciais. Se uma credencial tiver sido compartilhada ou publicada, revogue-a e gere outra.
+**Importante:** não adicione ao repositório arquivos com senhas, tokens, strings de conexão ou credenciais. O `.gitignore` já possui regras para ignorar arquivos `.env`, credenciais locais, dependências e arquivos de log. Se uma credencial tiver sido compartilhada ou publicada, revogue-a e gere outra.
 
 Não há conexão funcional com MongoDB nesta versão do código entregue. O arquivo de configuração/credenciais do Atlas foi excluído do pacote por segurança; não configure um banco até que a integração seja implementada corretamente.
 
@@ -128,7 +129,7 @@ Antes de qualquer uso real, será necessário definir, com a instituição respo
 
 ## Testes
 
-Não há testes automatizados implementados no projeto nesta versão. O comando `npm test` não executa uma suíte de testes válida.
+Não há testes automatizados implementados no projeto nesta versão. O comando `npm test` está presente no `package.json`, mas não executa uma suíte de testes válida.
 
 ### Verificação manual da API
 
@@ -146,26 +147,26 @@ Não há testes automatizados implementados no projeto nesta versão. O comando 
 1. Abra `frontend/index.html` no navegador.
 2. Confira se as imagens, estilos e menus são carregados.
 3. Navegue pelas seções principais e teste os formulários demonstrativos.
-4. Abra `frontend/cadastro.html` e confira a máscara de CPF e o campo de telefone.
+4. Abra `frontend/cadastro.html` e confira os campos de cadastro e o campo de telefone.
 
 ## Estrutura do projeto
 
-```text
+
 ConectaSCS/
 │
 ├── backend/
 │   ├── package.json
 │   ├── package-lock.json
-│   └── server.js                 # API Express na porta 3003
+│   └── server.js             # API Express na porta 3003
 │
 ├── frontend/
-│   ├── index.html               # Página principal
-│   ├── cadastro.html            # Página de cadastro
-│   ├── package.json             # Configuração npm do front-end
+│   ├── index.html            # Página principal
+│   ├── cadastro.html         # Página de cadastro
+│   ├── package.json          # Configuração npm do front-end
 │   ├── package-lock.json
-│   ├── style.css                # Estilos principais
+│   ├── style.css             # Estilos principais
 │   │
-│   ├── css/
+│   ├── css/                  # Estilos por seção e responsividade
 │   │   ├── Section_Login.css
 │   │   ├── Section_MeuSus.css
 │   │   ├── Section_Noticias.css
@@ -175,40 +176,16 @@ ConectaSCS/
 │   │   ├── cadastro.css
 │   │   └── mobile.css
 │   │
-│   └── scripts/
+│   └── scripts/              # JavaScript da interface
 │       ├── cadastro.js
 │       ├── login.js
 │       ├── script.js
 │       └── service woker.js
 │
-├── img/                          # Imagens e identidade visual
-│   ├── 61MilExamesCirurgias.PNG
-│   ├── Hospitalinteligente.PNG
-│   ├── ImagemVacinaçãoCardSubindo.jpg
-│   ├── LOGO SCS.png
-│   ├── LoginsBanners01.PNG
-│   ├── LoginsBanners02.PNG
-│   ├── LutaSus.PNG
-│   ├── Mascote SUS aplicando vacina.png
-│   ├── MelhorasSus.PNG
-│   ├── MelhorasSus2.PNG
-│   ├── Outdoor1.PNG
-│   ├── Outdoor2.PNG
-│   ├── Outdoor3.PNG
-│   ├── Outdoor4.PNG
-│   ├── Outdoor5.PNG
-│   ├── folderOutdorConsultas.jpg
-│   ├── horariosOutdoor.png
-│   ├── novaUnidadeSus.webp
-│   ├── pdf icone.png
-│   ├── perfil.png
-│   ├── saude mental.png
-│   ├── sus imagem.jpg
-│   ├── user.png
-│   └── vacinacao.jpg
+├── img/                      # Imagens e identidade visual
 │
 ├── docs/
-│   ├── img/                      # Pasta de imagens da documentação
+│   ├── img/                  # Imagens da documentação
 │   └── manual-tecnico-parcial.md
 │
 ├── .gitignore
@@ -221,13 +198,13 @@ ConectaSCS/
 
 ## Equipe e licença
 
-**Integrantes:** 
+**Integrantes:**
 
 | Integrante | Papel no projeto | GitHub |
 |---|---|---|
-| Cauã Landim     | Desenvolvimento | A preencher         |
-| kauã Duarte     | Desenvolvimento | Kaua669             |
-| Matheus Braga   | Desenvolvimento | A preencher         |
+| Cauã Landim | Desenvolvimento | A preencher |
+| Kauã Duarte | Desenvolvimento | Kaua669 |
+| Matheus Braga | Desenvolvimento | A preencher |
 | Renato Oliveira | Desenvolvimento | RenatoOliveiraCosta |
 
 **Licença:** MIT (conforme recomendação do template da disciplina). Consulte o arquivo `LICENSE`.

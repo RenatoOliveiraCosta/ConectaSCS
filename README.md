@@ -41,7 +41,7 @@ O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bi
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/RenatoOliveiraCosta/Conecta-SCS-Postinho.git
+   git clone https://github.com/RenatoOliveiraCosta/ConectaSCS
    ```
 
 2. Entre na pasta do projeto:

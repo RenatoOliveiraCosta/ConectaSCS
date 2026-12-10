@@ -151,7 +151,7 @@ Não há testes automatizados implementados no projeto nesta versão. O comando 
 
 ## Estrutura do projeto
 
-
+```text
 ConectaSCS/
 │
 ├── backend/
@@ -191,6 +191,7 @@ ConectaSCS/
 ├── .gitignore
 ├── LICENSE
 └── README.md
+```
 
 ## Documentação complementar
 

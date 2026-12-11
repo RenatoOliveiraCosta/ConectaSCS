@@ -196,6 +196,7 @@ ConectaSCS/
 ## Documentação complementar
 
 - [Manual técnico parcial](docs/manual-tecnico-parcial.md)
+- [BackLog Atualizado](docs/Conecta_SCS_Backlog_Atualizado.xlsx)
 
 ## Equipe e licença
 

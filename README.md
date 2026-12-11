@@ -186,6 +186,7 @@ ConectaSCS/
 ├── img/                     
 │
 ├── docs/
+│ └── Conecta_SCS_Backlog_Atualizado.xlsx
 │ └── manual-tecnico-parcial.md 
 │
 ├── LICENSE

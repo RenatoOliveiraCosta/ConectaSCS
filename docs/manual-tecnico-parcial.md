@@ -21,6 +21,8 @@ Ao final da leitura, essa pessoa deverá conseguir:
 
 O Conecta SCS possui uma interface web construída com HTML, CSS e JavaScript, localizada na pasta `frontend/`, e um servidor HTTP independente desenvolvido em Node.js com Express, localizado na pasta `backend/`.
 
+O sistema possui caráter demonstrativo e acadêmico. As operações apresentadas na interface, incluindo formulários e geração de comprovantes, não representam solicitações reais ao SUS, agendamentos efetivos ou registros persistentes em uma unidade de saúde.
+
 O servidor disponibiliza a rota `GET /api/saude` na porta `3003`.
 
 Nesta versão, o front-end não realiza chamadas à API e o back-end não possui integração funcional com banco de dados. A interface contém funcionalidades demonstrativas executadas diretamente no navegador.
@@ -32,6 +34,7 @@ Nesta versão, o front-end não realiza chamadas à API e o back-end não possui
 | Interface principal | Exibir as seções de notícias, consultas, horários, Meu SUS e TFD. | HTML5, CSS3 e JavaScript | `frontend/` |
 | Tela de cadastro | Exibir formulário e aplicar máscaras e campo internacional de telefone. | HTML5, CSS3, JavaScript e intl-tel-input 25.3.0 | `frontend/cadastro.html`, `frontend/scripts/cadastro.js` |
 | Scripts da interface | Controlar navegação, formulários e geração de comprovante demonstrativo. | JavaScript | `frontend/scripts/login.js`, `frontend/scripts/script.js` |
+| Arquivo reservado para Service Worker | Estrutura destinada ao desenvolvimento futuro de funcionalidades relacionadas a Service Workers. | JavaScript (sem implementação atual) | frontend/scripts/service woker.js |
 | API HTTP | Disponibilizar endpoint de status do servidor. | Node.js (versão não fixada) e Express 5.2.1 | `backend/server.js` |
 | Recursos visuais | Fornecer imagens, logotipo e materiais visuais. | PNG, JPG e WebP | `img/` |
 | Bibliotecas externas | Disponibilizar calendário, geração de PDF e telefone internacional. | FullCalendar 6.1.15, html2pdf.js 0.10.3 e intl-tel-input 25.3.0 | Carregadas por CDN no HTML |
@@ -69,11 +72,9 @@ Esta seção documenta a rota implementada no arquivo `backend/server.js`.
 
 **Observação sobre o código-fonte:**
 
-O arquivo `backend/server.js` ainda declara uma lista de `usuarios` que não é utilizada em nenhuma rota.
+O arquivo `backend/server.js` declara uma lista denominada `usuarios`, mantida como parte da estrutura de desenvolvimento do projeto.
 
-Além disso, o arquivo `backend/package.json` possui a descrição `"Api de cadastro de usuarios teste"`, que está desatualizada em relação ao escopo atual do servidor, que disponibiliza apenas uma rota de verificação de status.
-
-Recomenda-se remover o código não utilizado e atualizar a descrição do pacote em versões futuras.
+Atualmente, essa estrutura não está vinculada a nenhuma rota da API e não realiza armazenamento persistente de dados. Sua implementação poderá ser ampliada em etapas futuras, conforme a evolução dos requisitos.
 
 ###  GET `/api/saude`
 
@@ -120,7 +121,27 @@ curl http://localhost:3003/api/saude
 | `Cannot GET /api/saude` | Caminho ou método HTTP incorreto, ou servidor diferente em execução. | Usar `GET /api/saude` e conferir o arquivo `backend/server.js`. |
 | `EADDRINUSE` | Outro processo já está usando a porta 3003. | Encerrar o processo que ocupa a porta ou alterar a porta no servidor e atualizar esta documentação. |
 
-## 4. Próximas seções previstas
+| Estrutura de dados e persistência | Documentação opcional para uma futura evolução do projeto, caso seja definida a implementação de armazenamento persistente. |
+
+## 4. Demonstração de uso
+
+Esta seção apresenta o funcionamento da interface do Conecta SCS por meio de capturas de tela das principais páginas e funcionalidades demonstrativas.
+
+### 4.1 Página inicial
+[Inserir captura de tela da página inicial]
+
+### 4.2 Consultas e horários
+[Inserir captura de tela da seção de consultas e horários]
+
+### 4.3 Formulários e cadastro
+[Inserir captura de tela dos formulários]
+
+### 4.4 TFD e notícias
+[Inserir captura de tela das respectivas seções]
+
+As imagens devem representar a versão efetivamente desenvolvida do sistema.
+
+## 5. Próximas seções previstas
 
 As seguintes seções serão adicionadas conforme o desenvolvimento e a evolução do projeto.
 
@@ -133,7 +154,7 @@ As seguintes seções serão adicionadas conforme o desenvolvimento e a evoluç�
 
 ---
 
-## 5. Observação de escopo
+## 6. Observação de escopo
 
 Este manual descreve somente o código presente nesta versão do repositório.
 

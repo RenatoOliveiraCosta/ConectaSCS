@@ -72,9 +72,9 @@ O front-end não possui dependências npm declaradas nem processo de build nesta
 
 Esta versão do código não lê variáveis de ambiente e não exige arquivo `.env` para iniciar. O servidor Express utiliza a porta `3003`, definida diretamente em `backend/server.js`.
 
-**Importante:** não adicione ao repositório arquivos com senhas, tokens, strings de conexão ou credenciais. O `.gitignore` já possui regras para ignorar arquivos `.env`, credenciais locais, dependências e arquivos de log. Se uma credencial tiver sido compartilhada ou publicada, revogue-a e gere outra.
+**Importante:** não adicione ao repositório arquivos com senhas, tokens, strings de conexão ou credenciais. Esta versão ainda não possui arquivo .gitignore, pois não há variáveis de ambiente nem credenciais no projeto. Se uma credencial tiver sido compartilhada ou publicada, revogue-a e gere outra.
 
-Não há conexão funcional com MongoDB nesta versão do código entregue. O arquivo de configuração/credenciais do Atlas foi excluído do pacote por segurança; não configure um banco até que a integração seja implementada corretamente.
+Não há conexão com MongoDB nesta versão. O banco de dados é uma alternativa para etapas futuras.
 
 ## Como executar
 
@@ -185,11 +185,7 @@ ConectaSCS/
 │
 ├── img/                      # Imagens e identidade visual
 │
-├── docs/
-│   ├── img/                  # Imagens da documentação
-│   └── manual-tecnico-parcial.md
 │
-├── .gitignore
 ├── LICENSE
 └── README.md
 ```

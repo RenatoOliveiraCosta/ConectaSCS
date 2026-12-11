@@ -127,17 +127,26 @@ curl http://localhost:3003/api/saude
 
 Esta seção apresenta o funcionamento da interface do Conecta SCS por meio de capturas de tela das principais páginas e funcionalidades demonstrativas.
 
-### 4.1 Página inicial
-[Inserir captura de tela da página inicial]
+### 4.1 Página Noticias
+![Noticias Ao Vivo](docs/img/manual/Pagina_Noticias.png)
 
-### 4.2 Consultas e horários
-[Inserir captura de tela da seção de consultas e horários]
+### 4.2 Consultas 
+![Página de Consulta](docs/img/manual/Pagina_Consultas.png)
 
-### 4.3 Formulários e cadastro
-[Inserir captura de tela dos formulários]
+### 4.3 Formulários da consulta
+![Demonstração Formulário](docs/img/manual/Pagina-Consultas1.1.png)
+![Demonstração Formulário](docs/img/manual/Pagina-Consultas1.2.png)
 
-### 4.4 TFD e notícias
-[Inserir captura de tela das respectivas seções]
+### 4.4 Horários
+![Página de Horários](docs/img/manual/Pagina-Horarios.png)
+![Calendario da repartição](docs/img/manual/Pagina-Horarios1.1.png)
+
+### 4.5 TFD 
+Ainda em fase de desenvolvimento!
+Processo de autorização.
+
+### 4.6 Meu SUS
+![Pagina Documentos Pessoais](docs/img/manual/Pagina-MeuSus.png)
 
 As imagens devem representar a versão efetivamente desenvolvida do sistema.
 

@@ -30,7 +30,7 @@ O front-end utiliza HTML, CSS e JavaScript sem etapa de compilação. Algumas bi
 ## Pré-requisitos
 
 - **Node.js 20 LTS ou superior (recomendado)** — [download oficial](https://nodejs.org/).
-  - Conferir a instalação: `node --version`
+  - Conferir a instalação: `Node v22.20.0`
 - **npm** (instalado junto com Node.js).
   - Conferir a instalação: `npm --version`
 - Navegador atualizado (Chrome, Firefox ou Edge).
@@ -158,16 +158,16 @@ ConectaSCS/
 ├── backend/
 │   ├── package.json
 │   ├── package-lock.json
-│   └── server.js             # API Express na porta 3003
+│   └── server.js             
 │
 ├── frontend/
-│   ├── index.html            # Página principal
-│   ├── cadastro.html         # Página de cadastro
-│   ├── package.json          # Configuração npm do front-end
+│   ├── index.html            
+│   ├── cadastro.html         
+│   ├── package.json          
 │   ├── package-lock.json
-│   ├── style.css             # Estilos principais
+│   ├── style.css             
 │   │
-│   ├── css/                  # Estilos por seção e responsividade
+│   ├── css/                  
 │   │   ├── Section_Login.css
 │   │   ├── Section_MeuSus.css
 │   │   ├── Section_Noticias.css
@@ -177,14 +177,16 @@ ConectaSCS/
 │   │   ├── cadastro.css
 │   │   └── mobile.css
 │   │
-│   └── scripts/              # JavaScript da interface
+│   └── scripts/              
 │       ├── cadastro.js
 │       ├── login.js
 │       ├── script.js
 │       └── service woker.js
 │
-├── img/                      # Imagens e identidade visual
+├── img/                     
 │
+├── docs/
+│ └── manual-tecnico-parcial.md 
 │
 ├── LICENSE
 └── README.md
@@ -200,10 +202,10 @@ ConectaSCS/
 
 | Integrante | Papel no projeto | GitHub |
 |---|---|---|
-| Cauã Landim | Desenvolvimento | CauaLandim |
-| Kauã Duarte | Desenvolvimento | Kaua669 |
-| Matheus Braga | Desenvolvimento | Mbm180702 |
-| Renato Oliveira | Desenvolvimento | RenatoOliveiraCosta |
+| Cauã Landim Medeiros | Desenvolvimento FrontEnd / Administrativo | CauaLandim |
+| Kauã Assumpção Duarte | Desenvolvimento Full Stack / Security| Kaua669 |
+| Matheus Braga Moura | Desenvolvimento FrontEnd / Marketing | Mbm180702 |
+| Renato Oliveira Costa | Desenvolvimento / Administrativo | RenatoOliveiraCosta |
 
 **Licença:** MIT (conforme recomendação do template da disciplina). Consulte o arquivo `LICENSE`.
 
